@@ -644,36 +644,22 @@ function introClock(now) {
   return introAt === null ? 0 : (now - introAt) / 1000;
 }
 const outCubic = (x) => 1 - Math.pow(1 - x, 3);
-const outBounce = (x) => {
-  const n = 7.5625, d = 2.75;
-  if (x < 1 / d) return n * x * x;
-  if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75;
-  if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375;
-  return n * (x -= 2.625 / d) * x + 0.984375;
-};
-let introOn = false, dropOrder = null;
-const _qa = new THREE.Quaternion(), _e = new THREE.Euler();
-// the pieces fall onto their squares rank by rank, a soft bounce each
+let introOn = false;
+const _qa = new THREE.Quaternion();
+const INTRO_PIECES = [0.5, 1.4]; // seconds: all pieces grow together, quietly
+// the pieces grow on their squares from small to full size, together, anchored at their base
 function applyIntro(ti) {
-  const done = ti > 0.55 + 32 * 0.03 + 0.7;
-  if (done || !pieces.length) {
+  const k = easeInOut(clamp((ti - INTRO_PIECES[0]) / (INTRO_PIECES[1] - INTRO_PIECES[0])));
+  if (k >= 1 || !pieces.length) {
     if (introOn) { pieces.forEach((r) => { r.mesh.matrixAutoUpdate = true; }); introOn = false; }
     return;
   }
   introOn = true;
-  if (!dropOrder) {
-    const idx = pieces.map((_, i) => i);
-    idx.sort((a, b) => (pieces[a].c0.z - pieces[b].c0.z) * 10 + (pieces[a].c0.x - pieces[b].c0.x));
-    dropOrder = new Array(pieces.length);
-    idx.forEach((pi, k) => { dropOrder[pi] = k; });
-  }
-  pieces.forEach((rec, i) => {
-    const k = clamp((ti - 0.55 - dropOrder[i] * 0.03) / 0.7);
-    const fall = 1 - outBounce(k);
-    _p.copy(rec.c0); _p.y += 1.9 * fall;
-    _e.set(0.25 * fall * Math.sin(i * 1.7), 0, 0.25 * fall * Math.cos(i * 2.3));
-    _qa.setFromEuler(_e);
-    placeMesh(rec, _p, _qa, k <= 0 ? 0.0001 : 1);
+  world.updateMatrixWorld(true);
+  const sc = Math.max(0.0001, k);
+  pieces.forEach((rec) => {
+    _p.copy(rec.c0); _p.y -= rec.half.y * (1 - sc);
+    placeMesh(rec, _p, _qa.identity(), sc);
   });
 }
 
@@ -864,6 +850,8 @@ function frame(now) {
   bgMat.uniforms.uGlowK.value = glow;
   bgMat.uniforms.uTime.value = time;
 
+  // pieces grow in before this frame is drawn, so they stay glued to the rising board
+  if (P < SCATTER[0]) applyIntro(ti);
   // ---- render: void, board, hero
   bgR.render(bgScene, ortho);
   scene.environment = envBoard; scene.environmentIntensity = 0.35;
@@ -872,14 +860,13 @@ function frame(now) {
   scene.environment = envHero; scene.environmentIntensity = 0.45;
   camera.layers.set(1);
   // the piece canvas only draws while a piece is out (plus one frame to clear it)
-  const heroOut = glow > 0.001;
+  const heroOut = heroes.some((hp) => hp.u > 0.0005); // same test that puts a piece on the piece layer
   if (heroOut || heroWas) heroR.render(scene, camera);
   heroWas = heroOut;
   if (!bakeStarted && P > 0.3) startBake();
 
   // ---- the slam
   const sP = clamp((P - SCATTER[0]) / (SCATTER[1] - SCATTER[0]));
-  if (sP <= 0.0001) applyIntro(ti);
   applyScatter(sP);
   playSwap(swapTitle, sP, 0.03, 0.3, 0.22, 0.55);
   playSwap(swapText, sP, 0.1, 0.36, 0.34, 0.68);
