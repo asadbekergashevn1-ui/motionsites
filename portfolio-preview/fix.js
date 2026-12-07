@@ -61,7 +61,7 @@ defs.innerHTML = `<filter id="fxBloom" x="-50%" y="-50%" width="200%" height="20
   <filter id="fxSoft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>`;
 svg.append(defs);
 const mk = (attrs) => { const p = document.createElementNS(NS, 'path'); for (const k in attrs) p.setAttribute(k, attrs[k]); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'round'); svg.append(p); return p; };
-const sheath = mk({ stroke: 'rgba(233,242,241,.14)', 'stroke-width': 9 });
+const sheath = mk({ stroke: 'rgba(170,232,236,.15)', 'stroke-width': 9 });
 const shine = mk({ stroke: 'rgba(240,250,250,.45)', 'stroke-width': 1.2 });
 const core = mk({ stroke: 'rgba(255,54,83,.2)', 'stroke-width': 2.4 });
 const litGlow = mk({ stroke: 'rgba(255,54,83,.5)', 'stroke-width': 8, filter: 'url(#fxSoft)' });

@@ -360,9 +360,9 @@
   .fix .fx-copy { position: absolute; top: 50%; transform: translateY(-54%); width: min(38vw, 600px); z-index: 3; }
   .fix .fx-eyebrow { display: flex; align-items: center; gap: 12px; font: 500 11px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ink-2); }
   .fix .fx-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), .9); }
-  .fix .fx-eyebrow span { color: var(--ink-3); }
+  .fix .fx-eyebrow span { color: var(--aqua); }
   .fix h2 { margin: 3.2vh 0 0; font: 400 clamp(46px, 5.3vw, 92px)/.98 var(--serif); letter-spacing: -.02em; }
-  .fix h2 em { font-style: italic; color: #fff; }
+  .fix h2 em { font-style: italic; color: var(--aqua); }
   .fix h2 .fx-w { display: inline-block; overflow: clip; overflow-clip-margin: .14em; vertical-align: top; padding-bottom: .06em; }
   .fix h2 .fx-w > span { display: inline-block; }
   .fix .fx-lead { margin: 3.4vh 0 0; max-width: 36ch; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
@@ -370,36 +370,40 @@
   .fx-card { position: absolute; z-index: 2; box-sizing: border-box; padding: 30px 30px 26px; border-radius: 22px;
     background: linear-gradient(160deg, rgba(22, 42, 46, .72), rgba(8, 18, 21, .8));
     -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-    border: 1px solid rgba(150, 215, 220, .13);
-    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .8);
+    border: 1px solid rgba(var(--aqua-rgb), .24);
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(var(--aqua-rgb), .16), 0 0 0 4px rgba(var(--aqua-rgb), .025);
     will-change: transform, opacity; transform-origin: 50% 60%; }
   .fix .fx-card .fx-glow { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
     background: radial-gradient(110% 90% at 10% 50%, rgba(var(--accent-rgb), .2), transparent 62%);
     box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .5), 0 34px 90px -16px rgba(var(--accent-rgb), .62), 0 0 140px -30px rgba(var(--accent-rgb), .85); }
   .fix .fx-card .fx-num { position: absolute; right: 22px; top: 4px; transition: -webkit-text-stroke-color .4s; font: 400 168px/1 var(--serif); letter-spacing: -.04em;
-    color: transparent; -webkit-text-stroke: 1px rgba(var(--aqua-rgb), .22); user-select: none; transition: -webkit-text-stroke-color .4s; }
-  .fix .fx-card.on .fx-num { -webkit-text-stroke-color: rgba(var(--accent-rgb), .55); }
+    color: transparent; -webkit-text-stroke: 1px rgba(var(--aqua-rgb), .42); user-select: none;
+    background: linear-gradient(180deg, rgba(var(--aqua-rgb), .1), transparent 70%); -webkit-background-clip: text; background-clip: text;
+    transition: -webkit-text-stroke-color .4s, filter .4s; }
+  .fix .fx-card.on .fx-num { -webkit-text-stroke-color: rgba(var(--aqua-rgb), .95); background-image: linear-gradient(180deg, rgba(var(--aqua-rgb), .26), transparent 72%);
+    filter: drop-shadow(0 0 14px rgba(var(--aqua-rgb), .35)); }
   .fix .fx-card .fx-ico { position: relative; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
     background: rgba(var(--aqua-rgb), .07); border: 1px solid rgba(var(--aqua-rgb), .18); color: var(--aqua); transition: all .4s; }
-  .fix .fx-card.on .fx-ico { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 10px 26px -6px rgba(var(--accent-rgb), .8); }
+  .fix .fx-card.on .fx-ico { color: #041013; background: var(--aqua); border-color: var(--aqua); box-shadow: 0 10px 26px -6px rgba(var(--aqua-rgb), .7); }
   .fix .fx-card .fx-ico svg { width: 22px; height: 22px; }
   .fix .fx-card .fx-kick { position: relative; margin-top: 26px; font: 500 10.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
-  .fix .fx-card .fx-kick b { font-weight: 500; color: var(--accent); }
+  .fix .fx-card .fx-kick b { font-weight: 500; color: var(--aqua); }
   .fix .fx-card h3 { position: relative; margin: 12px 0 0; font: 400 34px/1.04 var(--serif); letter-spacing: -.01em; }
   .fix .fx-card p { position: relative; margin: 12px 0 0; font-size: 14.5px; line-height: 1.58; color: var(--ink-2); }
-  .fix .fx-card .fx-out { position: absolute; left: 30px; right: 30px; bottom: 24px; padding-top: 14px; border-top: 1px solid var(--rule);
+  .fix .fx-card .fx-out { position: absolute; left: 30px; right: 30px; bottom: 24px; padding-top: 14px; border-top: 1px solid rgba(var(--aqua-rgb), .22);
     display: flex; justify-content: space-between; font: 500 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+  .fix .fx-card .fx-out span { color: rgba(var(--aqua-rgb), .75); }
   .fix .fx-card .fx-out b { font-weight: 500; color: var(--ink); }
   .fix .fx-card .fx-ring { position: absolute; left: 0; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
     border: 1.5px solid rgba(var(--accent-rgb), .9); box-sizing: border-box; opacity: 0; pointer-events: none; }
   .fix .fx-cta { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 12px; padding: 20px 30px; border-radius: 999px;
     font: 600 16px/1 var(--sans); color: #fff; text-decoration: none; background: var(--accent); white-space: nowrap;
     box-shadow: 0 18px 46px -14px rgba(var(--accent-rgb), .75); transform: translateY(-50%); }
-  .fix .fx-cta small { font: 500 10.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); position: absolute; left: 4px; top: -30px; }
+  .fix .fx-cta small { font: 500 10.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--aqua); position: absolute; left: 4px; top: -30px; }
   .fix /* page sections, .fix like the reference's right-hand rail */
   .fx-dots { position: absolute; right: calc(var(--gutter) * .55); top: 50%; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 16px; }
   .fix .fx-dots span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-    font: 500 9.5px/1 var(--mono); color: var(--ink-3); background: #071113; border: 1px solid var(--rule); }
+    font: 500 9.5px/1 var(--mono); color: rgba(var(--aqua-rgb), .6); background: #071113; border: 1px solid rgba(var(--aqua-rgb), .24); }
   .fix .fx-dots span.on { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(var(--accent-rgb), .15), 0 0 22px rgba(var(--accent-rgb), .7); }
 @media (max-width: 760px) {
   .fix .fx-copy { width: calc(100vw - 48px); }
