@@ -76,7 +76,7 @@ const allPaths = [sheath, shine, core, litGlow, lit, comet, cometCore];
 
 let W = 1, H = 1, mobile = false, cardW = 360, cardH = 360, OFF = 0, total = 1, len = 1, travel = 1;
 let table = []; // [length, x] samples along the cable, x grows along it
-let ctaX = 0, gutter = 40, scrollMul = 1.25, step = 400;
+let ctaX = 0, gutter = 40, scrollMul = 1.6, step = 400;
 function catmull(pts) {
   let d = `M${pts[0][0]} ${pts[0][1]}`;
   for (let i = 0; i < pts.length - 1; i++) {
@@ -147,13 +147,21 @@ function targetP() {
 }
 let P = targetP(), last = performance.now(), introT = 0, active = -1, ctaHit = -1e9;
 const hitAt = new Array(N).fill(-1e9);
+// scroll → rail: the heading holds still for a moment after the section pins, the rail then
+// starts gently (no jump), runs evenly, and settles softly on the button before the page moves on
+const HOLD = 0.12, REST = 0.06, EASE = 0.14;
+function railQ(p) {
+  const q = clamp((p - HOLD) / (1 - HOLD - REST));
+  const f = (x) => (x < EASE ? (x * x) / (2 * EASE) : x > 1 - EASE ? 1 - EASE - ((1 - x) * (1 - x)) / (2 * EASE) : x - EASE / 2);
+  return f(q) / (1 - EASE);
+}
 // the entrance plays forward once the section has arrived and plays BACKWARD when you scroll back up out of it
 const INTRO_LEN = 2.6;
 function introClock(dt) {
   if (INTRO_FIXED !== null) return INTRO_FIXED;
   if (FIXED_P !== null || REDUCED) return 99;
   const top = sect.getBoundingClientRect().top;
-  introT = clamp(introT + dt * (top < H * 0.45 ? 1 : -1.3), 0, INTRO_LEN);
+  introT = clamp(introT + dt * (top < H * 0.15 ? 1 : -1.3), 0, INTRO_LEN);
   return introT;
 }
 
@@ -179,7 +187,7 @@ function frame(now) {
   const cableIn = easeInOut(clamp((ti - 0.4) / 1.4));
 
   // track
-  const scrollX = travel * P;
+  const scrollX = travel * railQ(P);
   track.style.transform = `translate3d(${(-scrollX).toFixed(1)}px,0,0)`;
 
   // the light: runs ahead of the scroll at ~58% of the screen; on arrival it first crawls from the heading to card 01

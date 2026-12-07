@@ -189,8 +189,7 @@
 @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+02BB-02BC; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-cyrillic-wght-normal.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-  .trust /* tokens: hero v2 (spore cluster), .trust 60-30-10 — teal-black void, .trust aqua, .trust crimson */
-  :root {
+  .trust {
     --bg: #04090b;
     --ink: #e9f2f1;
     --ink-2: #93b5b6;
@@ -225,8 +224,7 @@
   .trust .intro p { margin: 30px 0 0; max-width: 40ch; font-size: clamp(15px, 1.12vw, 19px); line-height: 1.6; color: var(--ink-2); }
   .trust .cue { position: absolute; left: 0; bottom: 7vh; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
   .trust .cue i { display: block; width: 1px; height: 34px; background: linear-gradient(var(--aqua), transparent); }
-  .trust /* the proof is centred in the space ABOVE the step bar, .trust so on short screens it never runs into it */
-  .step { position: absolute; left: 0; right: 0; top: 7vh; bottom: calc(6.5vh + 48px); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+  .trust .step { position: absolute; left: 0; right: 0; top: 7vh; bottom: calc(6.5vh + 48px); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 @media (max-height: 760px) and (min-width: 761px) {
   .trust .step .num { font-size: clamp(96px, 18vh, 200px); margin-top: 1.4vh; }
   .trust .step .rule { margin: 2.2vh 0 1.4vh; }
@@ -268,8 +266,7 @@
   .trust .steps-nav li { position: relative; padding-top: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
   .trust .steps-nav li::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: var(--rule); }
   .trust .steps-nav li i { position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--aqua); transform-origin: left; transform: scaleX(0); }
-  .trust /* project pins on the callout line: small white / black stones; hover shows a small status card */
-  .cards { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .trust .cards { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
   .trust .pin { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; opacity: 0; display: none; }
   .trust .pin::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, #e8ecec 45%, #aeb6b7 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.6); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
   .trust .pin.b::before { background: radial-gradient(circle at 35% 30%, #5a5f61 0%, #1b1e1f 45%, #050606 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 3px 8px rgba(0,0,0,.6); }
@@ -350,12 +347,13 @@
   }
   .fix { position: relative; height: 600vh; }
   .fix .fx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-    background:
-      radial-gradient(70vw 55vh at 60% 60%, rgba(30, 90, 98, .2), transparent 70%),
-      repeating-linear-gradient(90deg, rgba(150,215,220,.025) 0 1px, transparent 1px 3.9vw),
-      var(--bg); }
-  .fix /* everything rides one horizontal track: the heading, .fix the step cards and the call to action */
-  .fx-track { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+    background: radial-gradient(70vw 55vh at 60% 60%, rgba(30, 90, 98, .2), transparent 70%), var(--bg); }
+  .fix .fx-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(150,215,220,.025) 0 1px, transparent 1px 3.9vw);
+    -webkit-mask-image: linear-gradient(transparent, #000 38%); mask-image: linear-gradient(transparent, #000 38%); }
+  .fix::before { content: ''; position: absolute; left: 0; right: 0; top: -45vh; height: 45vh; pointer-events: none; z-index: 1;
+    background: linear-gradient(rgba(4, 9, 11, 0), rgba(4, 9, 11, .55) 45%, var(--bg)); }
+  .fix .fx-track { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
   .fix .fx-cable { position: absolute; top: 0; overflow: visible; pointer-events: none; }
   .fix .fx-copy { position: absolute; top: 50%; transform: translateY(-54%); width: min(38vw, 600px); z-index: 3; }
   .fix .fx-eyebrow { display: flex; align-items: center; gap: 12px; font: 500 11px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ink-2); }
@@ -366,8 +364,7 @@
   .fix h2 .fx-w { display: inline-block; overflow: clip; overflow-clip-margin: .14em; vertical-align: top; padding-bottom: .06em; }
   .fix h2 .fx-w > span { display: inline-block; }
   .fix .fx-lead { margin: 3.4vh 0 0; max-width: 36ch; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
-  .fix /* frosted glass: the cable shows faintly through it */
-  .fx-card { position: absolute; z-index: 2; box-sizing: border-box; padding: 30px 30px 26px; border-radius: 22px;
+  .fix .fx-card { position: absolute; z-index: 2; box-sizing: border-box; padding: 30px 30px 26px; border-radius: 22px;
     background: linear-gradient(160deg, rgba(22, 42, 46, .72), rgba(8, 18, 21, .8));
     -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
     border: 1px solid rgba(var(--aqua-rgb), .24);
@@ -384,7 +381,7 @@
     filter: drop-shadow(0 0 14px rgba(var(--aqua-rgb), .35)); }
   .fix .fx-card .fx-ico { position: relative; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
     background: rgba(var(--aqua-rgb), .07); border: 1px solid rgba(var(--aqua-rgb), .18); color: var(--aqua); transition: all .4s; }
-  .fix .fx-card.on .fx-ico { color: #041013; background: var(--aqua); border-color: var(--aqua); box-shadow: 0 10px 26px -6px rgba(var(--aqua-rgb), .7); }
+  .fix .fx-card.on .fx-ico { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 10px 26px -6px rgba(var(--accent-rgb), .8); }
   .fix .fx-card .fx-ico svg { width: 22px; height: 22px; }
   .fix .fx-card .fx-kick { position: relative; margin-top: 26px; font: 500 10.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
   .fix .fx-card .fx-kick b { font-weight: 500; color: var(--aqua); }
@@ -400,8 +397,7 @@
     font: 600 16px/1 var(--sans); color: #fff; text-decoration: none; background: var(--accent); white-space: nowrap;
     box-shadow: 0 18px 46px -14px rgba(var(--accent-rgb), .75); transform: translateY(-50%); }
   .fix .fx-cta small { font: 500 10.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--aqua); position: absolute; left: 4px; top: -30px; }
-  .fix /* page sections, .fix like the reference's right-hand rail */
-  .fx-dots { position: absolute; right: calc(var(--gutter) * .55); top: 50%; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 16px; }
+  .fix .fx-dots { position: absolute; right: calc(var(--gutter) * .55); top: 50%; transform: translateY(-50%); z-index: 4; display: flex; flex-direction: column; gap: 16px; }
   .fix .fx-dots span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     font: 500 9.5px/1 var(--mono); color: rgba(var(--aqua-rgb), .6); background: #071113; border: 1px solid rgba(var(--aqua-rgb), .24); }
   .fix .fx-dots span.on { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(var(--accent-rgb), .15), 0 0 22px rgba(var(--accent-rgb), .7); }
