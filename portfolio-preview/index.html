@@ -225,7 +225,13 @@
   .trust .intro p { margin: 30px 0 0; max-width: 40ch; font-size: clamp(15px, 1.12vw, 19px); line-height: 1.6; color: var(--ink-2); }
   .trust .cue { position: absolute; left: 0; bottom: 7vh; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
   .trust .cue i { display: block; width: 1px; height: 34px; background: linear-gradient(var(--aqua), transparent); }
-  .trust .step { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .trust /* the proof is centred in the space ABOVE the step bar, .trust so on short screens it never runs into it */
+  .step { position: absolute; left: 0; right: 0; top: 7vh; bottom: calc(6.5vh + 48px); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+@media (max-height: 760px) and (min-width: 761px) {
+  .trust .step .num { font-size: clamp(96px, 18vh, 200px); margin-top: 1.4vh; }
+  .trust .step .rule { margin: 2.2vh 0 1.4vh; }
+  .trust .step .sell { margin-top: 2.2vh; font-size: clamp(22px, 1.8vw, 32px); }
+}
   .trust .step > * { opacity: 0; will-change: transform, opacity; }
   .trust .step .tag { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
   .trust .step .tag b { font-weight: 500; color: var(--aqua); }
